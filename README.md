@@ -1,34 +1,89 @@
+<div align="center">
+
+<img src=".github/assets/myblog.png" alt="Myblog 绿色玩偶头像" width="156" />
+
 # Myblog
 
-一个用 React 和 Vite 构建的静态个人网站，包含唱片首页、Markdown 博客、项目列表和交互画廊。支持中英文界面、明暗主题和无井号的文章链接。
+**一张唱片，一本手记，和一间放映室。**
 
-## 本地运行
+我是 Yiyan。这里写代码和生活，也收藏偶尔冒出来的白日梦。
 
-建议使用 Node.js 24 和 npm。在项目根目录运行以下命令。
+<p>
+  <img src=".github/assets/react.svg" alt="React 19" />
+  <img src=".github/assets/vite.svg" alt="Vite 8" />
+  <img src=".github/assets/node.svg" alt="Node.js 24" />
+  <img src=".github/assets/markdown.svg" alt="Markdown" />
+  <img src=".github/assets/pages.svg" alt="GitHub Pages" />
+</p>
 
-```sh
+[在线访问](https://yiyan-jiang.github.io/Myblog/) · [功能亮点](#功能亮点) · [快速开始](#快速开始) · [配置说明](#配置说明) · [写作与发布](#写作与发布) · [开发与验证](#开发与验证)
+
+</div>
+
+---
+
+打开首页，挑一首自己喜欢的歌。往下翻两屏，唱片会从画面中央收进右上角。点开一篇手记，或是拐进画廊看看，音乐都会从刚才的地方接着播。
+
+我用 React 做了这个小站，在本地用 Markdown 写文章，再交给 Vite 生成静态页面。网站托管在 GitHub Pages，文章和代码可以各自更新。想看看最近写了什么，可以直接去 [博客](https://yiyan-jiang.github.io/Myblog/blog/)；想看湖边的风和海上的电车，欢迎去 [画廊](https://yiyan-jiang.github.io/Myblog/gallery/)。
+
+> 仓库里没有预置音乐。点唱片上的播放键，从设备选择音频。文件只在当前页面播放，不会上传。
+
+[![Myblog 首页，左边是个人名片，右边是一张薄荷绿色的唱片](.github/assets/welcome.webp)](https://yiyan-jiang.github.io/Myblog/)
+
+## 功能亮点
+
+| 功能 | 你可以做什么 |
+| --- | --- |
+| 唱片与音乐 | 选择一首歌或一组本地音频，调音量、切歌、拖进度。阅读时用右上角的小唱片暂停和继续。 |
+| 博客与手记 | 按时间浏览文章，用标题、正文或标签搜索。长文有章节目录，每篇文章都有独立链接。 |
+| 项目与友链 | 从 GitHub 读取公开原创项目，优先展示精选仓库。也可以从侧栏进入画廊，或去友链拜访其他博客。 |
+| 画廊与放映 | 从湖畔往下翻，看看牌桌上的卡片翻面。拖动放映带选图，打开大图，或者让它自动播放。 |
+| 阅读偏好 | 切换中英文界面和明暗主题。浏览器会记住选择，文章保留原文。系统开启减少动态效果后，主要动画会停用。 |
+
+[![画廊中的两幕，左侧是少女与牌桌，右侧是海上电车和可拖动的放映带](.github/assets/gallery.webp)](https://yiyan-jiang.github.io/Myblog/gallery/)
+
+## 快速开始
+
+准备好 **Node.js 24** 和 npm，在终端运行以下命令。
+
+```bash
+git clone https://github.com/Yiyan-Jiang/Myblog.git
+cd Myblog
 npm ci
 npm run dev
 ```
 
-`npm test` 运行测试，`npm run build` 生成静态网站到 `dist/`，`npm run preview` 可预览构建结果。没有本地文章也能运行，文章列表会显示空状态。
+打开 [http://localhost:5173](http://localhost:5173)。如果端口已占用，以终端打印的地址为准。无需数据库，也无需配置 GitHub 令牌。
 
-## 修改站点
-
-| 位置 | 用途 |
+| 本地入口 | 用途 |
 | --- | --- |
-| [src/profile.js](src/profile.js) | GitHub 用户名、显示名、英文简介、精选项目说明及离线数据 |
-| [src/github.js](src/github.js) | 请求公开 GitHub 数据并筛选原创项目 |
-| [src/Weather.jsx](src/Weather.jsx) | 天气坐标、时区及城市文案 |
-| [src/blogTabs.js](src/blogTabs.js) 和 [blogs.json](blogs.json) | 栏目、博客友链及可选图标 |
-| [gallery.json](gallery.json) | 画廊图片、缩略图和双语说明 |
-| [src/music/README.md](src/music/README.md) | 本地音乐选取和打包说明 |
+| [首页](http://localhost:5173/) | 个人名片、音乐和项目搜索 |
+| [博客](http://localhost:5173/blog/) | 个人介绍、文章列表和栏目导航 |
+| [画廊](http://localhost:5173/gallery/) | 分层插画、翻牌和图片放映 |
 
-复用网站时也请替换 `index.html` 的标题与描述、关于页和页脚文案以及 `public/` 中的个人素材。浏览器会请求 GitHub、Open-Meteo 和友链图标。不需要把访问令牌写入前端。
+> 刚克隆下来时文章列表为空，这是正常的。仓库只保存站点代码和公共素材，写好第一篇文章就能在本地预览。
 
-## 写文章
+## 配置说明
 
-在项目根目录创建 `posts/`，每篇文章写成一个 Markdown 文件，例如 `posts/2026-12-27-散步.md`。文件名决定永久链接，建议用日期、文字和短横线。以下是一篇草稿。
+如果你也想用它做自己的博客，可以先换掉名字、头像和唱片封面。
+
+| 文件 | 修改内容 |
+| --- | --- |
+| [src/profile.js](src/profile.js) | GitHub 用户名、显示名、城市、英文简介、精选项目和离线数据 |
+| [index.html](index.html) · [public/site.webmanifest](public/site.webmanifest) | 浏览器标题、站点描述和手机桌面名称 |
+| [public/](public/) | `avatar.png` 为备用头像，`cover.jpg` 为唱片封面。网站图标另有 ICO、PNG 和触屏版本 |
+| [src/Weather.jsx](src/Weather.jsx) · [src/Turntable.jsx](src/Turntable.jsx) | Open-Meteo 的城市坐标、天气文案和唱片时钟的时区 |
+| [src/blogTabs.js](src/blogTabs.js) · [src/Blog.jsx](src/Blog.jsx) | 博客栏目、中英文文案、关于页和页脚 |
+| [blogs.json](blogs.json) | 友链的名称、网址及可选图标 |
+| [gallery.json](gallery.json) · [public/gallery/](public/gallery/) | 放映顺序、大图、缩略图和双语说明 |
+
+GitHub 头像和仓库数据由浏览器请求，接口暂时不可用时会使用本地备用内容。若要随本地构建打包音频，请参阅[音乐说明](src/music/README.md)。
+
+## 写作与发布
+
+### 写第一篇文章
+
+在根目录创建 `posts/`，新建 `2026-12-27-散步.md`。文件名会成为文章链接的一部分，发布后尽量保持不变。
 
 ```markdown
 ---
@@ -44,36 +99,78 @@ draft: true
 晚风把云吹散了。
 ```
 
-- `draft: true` 会排除整篇文章。准备发布时改为 `draft: false`。**没有 draft 字段也会发布**。布尔值请勿加引号。
-- 可以省略标题和日期。标题依次取正文一级标题和文件名，日期依次取文件名开头的日期和修改时间。正文的二级、三级等标题自动生成目录。
-- 插图放进 `public/post-images/`。正文写 `![海边](./post-images/coast.jpg)`，封面可写 `cover: ./post-images/coast.jpg`，并用 `coverAlt` 描述。支持 PNG、JPEG、WebP、GIF、AVIF。只导出已发布文章引用的本地插图。其他 `public/` 文件会整体公开。
-- `posts/README.md`、点号开头的文件和子目录不会作为文章收录。Markdown 原始 HTML 会被转义。
+将 `draft` 改成 `false` 并保存，就能在本地博客看到这篇文章。草稿请明确写 `draft: true`，布尔值不加引号。**省略这个字段的文章也会进入发布包。**
 
-Git 忽略 `posts/`、`public/post-images/`、本地音频、`output/`、`dist/` 及环境文件。请单独备份文章源码和图片。不要用 `git add -f` 强制添加。可以用 `git ls-files -- posts public/post-images output dist` 核对，正常应无输出。
+- 标题默认取正文第一个一级标题或文件名，日期默认取文件名开头的日期或文件修改时间。
+- 正文用 `##` 和 `###` 组织章节，阅读页会据此生成目录。
+- 将配图放在 `public/post-images/`，正文写 `![海边](./post-images/coast.jpg)`。可在文章顶部添加 `cover: ./post-images/coast.jpg` 和 `coverAlt: 海边的晚霞`。省略封面时优先使用正文第一张图片。
 
-## 发布到 GitHub Pages
+### 发布到 GitHub Pages
 
-代码在默认分支，文章从同一仓库的 GitHub Release 读取，Pages 通过 Actions 部署。无需提交构建目录或创建 `gh-pages` 分支。
+首次部署时，在自己的仓库进入 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**。默认分支可使用 `main` 或 `master`。
 
-1. 将代码推送到自己的公开仓库，默认分支使用 `main` 或 `master`。到 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-2. 本地运行 `npm run posts:export`，核对终端列出的所有文章和配图。命令只在本机生成 `output/site-posts.json`，不会上传。每次导出都是完整快照。
-3. 打开仓库的 **Releases → Draft a new release**，从默认分支创建一个以 `posts-` 开头的新标签，例如 `posts-20261227-01`。附上刚生成的 **site-posts.json**，保持文件名不变，点击 **Publish release**。以后更新文章重复第 2、3 步，每次使用新标签。
-4. 在 **Actions → GitHub Pages** 查看构建结果和网址。工作流使用默认分支的代码及发布时间最新的 `posts-*` Release。推送默认分支或手动 **Run workflow** 也会重新部署。若环境限制只允许默认分支部署，可在默认分支手动运行工作流。
+**1. 在本地导出文章**
 
-推送时若还没有文章 Release，工作流只测试和构建，跳过部署。发布首个内容包后会再次触发。找不到附件、内容包为空或校验失败时，也不会用空博客覆盖线上内容。
+```bash
+npm run posts:export
+```
 
-**公开范围**　Release 附件可被任何人下载，包括已发布文章的 HTML、搜索文本、标题、标签、摘要和配图。Markdown 源文件、草稿和未使用的文章配图不会进入发布包。图片按原文件发布，请自行检查定位等元数据。下架文章时还需检查旧 Release 中保留的快照。
+核对终端列出的文章和图片。导出命令只会生成本地文件 `output/site-posts.json`。每个包都是完整快照，包含所有已发布文章的渲染结果、搜索文本和引用的本地配图。
 
-项目站和用户站的路径由 [Pages 工作流](.github/workflows/pages.yml) 自动读取。可以在 PowerShell 中这样模拟项目站构建。
+**2. 创建一份新的 Release**
+
+在 **Releases → Draft a new release** 中，从默认分支创建一个以 `posts-` 开头的新标签，例如 `posts-20261227-01`。上传刚生成的 **site-posts.json**，保持文件名不变，点击 **Publish release**。下次更新文章时使用新标签。
+
+**3. 查看部署结果**
+
+[Pages 工作流](.github/workflows/pages.yml) 会从默认分支构建网站，读取最新发布的文章包，自动识别站点路径。进度可在 [Actions](https://github.com/Yiyan-Jiang/Myblog/actions/workflows/pages.yml) 查看。更新网站代码时，直接推送默认分支即可沿用已发布的文章。
+
+> **公开范围**　Git 忽略文章源码、文章配图目录、构建产物和本地音乐。公开 Release 中的正文、搜索文本和配图可以被下载。请单独备份 Markdown，发布前检查图片元数据，下架文章时也要检查旧 Release 的附件。
+
+## 项目结构
+
+```text
+.
+├── .github/
+│   ├── assets/             项目标识、技术徽章和页面预览
+│   └── workflows/          GitHub Pages 构建与发布工作流
+├── posts/                  本地 Markdown 文章，按需创建，Git 忽略
+├── public/
+│   ├── gallery/            插画图层、卡牌和放映素材
+│   └── post-images/        本地文章配图，Git 忽略
+├── scripts/                Markdown 解析、内容包校验和静态路由生成
+├── src/                    React 组件、样式、路由和滚动交互
+├── tests/                  Markdown 与发布包测试
+├── blogs.json              友链
+├── gallery.json            画廊作品清单
+└── vite.config.js          Vite 配置
+```
+
+## 开发与验证
+
+| 命令 | 用途 |
+| --- | --- |
+| `npm test` | 检查 Markdown 渲染、草稿排除、图片收集和发布包校验 |
+| `npm run build` | 从本地文章生成静态网站，输出到 `dist/` |
+| `npm run preview` | 在本机预览构建结果 |
+
+<details>
+<summary>在 PowerShell 中模拟 GitHub Pages 项目站部署</summary>
+
+准备好至少一篇已发布文章，运行以下命令。使用自己的仓库时，请把两处 `/Myblog/` 换成对应路径。
 
 ```powershell
 npm run posts:export
 $env:POST_BUNDLE = (Resolve-Path output/site-posts.json).Path
-npm run build -- --base=/demo/
+npm run build -- --base=/Myblog/
 Remove-Item Env:POST_BUNDLE
-npm run preview -- --base=/demo/
+npm run preview -- --base=/Myblog/
 ```
+
+从预览地址进入文章详情，刷新页面后应能继续阅读。用 `git ls-files -- posts public/post-images output dist` 检查 Git 追踪范围，正常情况下没有输出。
+
+</details>
 
 ## 许可
 
-本项目的原创程序代码按 [MIT](LICENSE) 许可。文章、个人资料、头像、插图、照片、音频、标志和其他媒体素材不包含在代码许可中，权利归各自权利人。复用时请替换素材或另行取得许可。静态构建中的 `licenses.txt` 收录代码和随站点分发的第三方库、字体的许可声明。
+原创程序代码采用 [MIT 许可证](LICENSE)。文章、头像、插图、照片、音频和标志等素材的权利归各自权利人，复用时请替换或另行取得授权。构建产物中的 `licenses.txt` 包含随站点分发的第三方库和字体的许可声明。
