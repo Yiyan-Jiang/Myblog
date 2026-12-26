@@ -106,7 +106,7 @@ html:has(main.reading) { overflow-y:hidden; overscroll-behavior-y:none; overflow
 .blog aside p { margin:20px 0; line-height:1.5 }
 .blog-meta { margin:9px 0; font-size:14px; color:#726977 }
 .blog-meta svg { width:16px; height:16px }
-.topics,.blog article,.recent,.friend,.share-placeholder { background:white; border:1px solid #e9e5eb; border-radius:6px }
+.topics,.blog article,.recent,.friend { background:white; border:1px solid #e9e5eb; border-radius:6px }
 .topics { padding:20px; margin-top:30px }
 .topics h3,.recent h3 { display:flex; align-items:center; gap:8px; font-size:20px; margin-bottom:14px }
 .topics h3 svg,.recent h3 svg { color:var(--accent) }
@@ -296,7 +296,6 @@ html:has(main.reading) { overflow-y:hidden; overscroll-behavior-y:none; overflow
   .reader .post > time { margin-bottom:26px; font-size:14px }
   .post-list { padding:12px }
 }
-.share-placeholder { display:grid; place-items:center; min-height:210px; font-size:36px; color:var(--accent) }
 .friends { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr)); gap:16px }
 .friend { padding:20px 24px; display:flex; align-items:center; gap:18px }
 .friend:hover { border-color:var(--accent) }

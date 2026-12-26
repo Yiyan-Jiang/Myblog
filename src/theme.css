@@ -52,7 +52,7 @@
 .day .blog-search { background:#f6edf3 }
 .night { --accent:#9ae7d5; --blog-ink:#f5f0f5 }
 .night .blog { background:#1b1b25 }
-.night .blog article,.night .post-list,.night .topics,.night .blog-tabs,.night .recent,.night .friend,.night .share-placeholder,.night .blog-search {
+.night .blog article,.night .post-list,.night .topics,.night .blog-tabs,.night .recent,.night .friend,.night .blog-search {
   background:#242530; border-color:#393a4a;
 }
 .night .blog article p,.night .blog-meta,.night .blog-tabs a,.night .blog article footer,.night .recent time {

@@ -1,0 +1,19 @@
+.picks-header,.picks-header h3,.picks-header [role=group] {
+  display:flex; align-items:center; gap:8px
+}
+.picks-header { justify-content:space-between; flex-wrap:wrap; margin-bottom:16px }
+.picks-header h3 { font-size:18px }
+.picks-header svg { color:var(--accent) }
+.picks-header [role=group] { gap:3px }
+.picks-header button {
+  padding:6px 10px; font-size:13px; font-weight:550; border-radius:18px;
+  color:inherit; transition:background-color .2s;
+}
+.picks-header button[aria-pressed=true],.picks-header button:hover {
+  background:color-mix(in srgb,var(--accent) 13%,transparent); color:var(--accent)
+}
+.pick strong { letter-spacing:0; font-size:17px }
+@media (max-width:400px) {
+  .friend.pick { padding-inline:14px; gap:12px }
+  .pick strong { font-size:16px }
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Disc3, FileText, FolderGit2, Globe, House, Images, MapPin, Pin, SearchX, Star, X } from 'lucide-react'
 import { github, username, displayName, firstName, city, introduction, notes } from './profile'
 import { Reader, Tags } from './Article'
+import Picks from './Picks'
 import articles from 'virtual:posts'
 import { useLanguage } from './preferences'
 import { blogHome, galleryHome, postLink } from './routes'
@@ -218,7 +219,7 @@ export default function Blog({ profile, projects, offline, route, follow, setSea
         {selected === 'recent' && <Recent search={search} setSearch={setSearch} follow={follow} />}
         {view === 'projects' && <ProjectNotes projects={projects} offline={offline} query={route.projectQuery} follow={follow} />}
         {view === 'about' && <AboutSite />}
-        {view === 'picks' && <div className="share-placeholder">:)</div>}
+        {view === 'picks' && <Picks />}
         {view === 'blogs' && <section className="friends">
           {friends.map(site => <FriendLink key={site.url} site={site} />)}
         </section>}

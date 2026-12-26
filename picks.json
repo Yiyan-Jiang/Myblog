@@ -1,0 +1,42 @@
+[
+  {
+    "type": "paper",
+    "title": "Sleep Is All You Need",
+    "author": "Joey Chen",
+    "label": "Satirical paper",
+    "labelCn": "趣味论文",
+    "url": "https://github.com/ChensirJ/sleep-is-all-you-need/blob/main/sleep_is_all_you_need.pdf",
+    "cover": "./gallery/observatory-thumb.webp",
+    "note": "How do you keep up with a new AI model every week? This parody of Attention Is All You Need swaps attention heads for pillows.",
+    "noteCn": "刚读完一篇技术报告，新模型又发了。作者照着《Attention Is All You Need》的格式，把多头注意力换成了多枕头睡眠。"
+  },
+  {
+    "type": "paper",
+    "title": "Sleep Is All You Need?",
+    "author": "Yang Tang",
+    "label": "Preprint",
+    "labelCn": "预印本",
+    "url": "https://www.alphaxiv.org/abs/2612.sleep-is-all-you-need",
+    "cover": "./gallery/snow-thumb.webp",
+    "note": "If a better model can do the task tomorrow, what is worth practicing today? Yang Tang looks at the difference between producing an answer and judging one.",
+    "noteCn": "如果明天的新模型就能做完今天的工作，现在还值得练什么？作者把生成答案和判断答案的能力分开考察。"
+  },
+  {
+    "type": "repo",
+    "title": "VHS",
+    "author": "charmbracelet",
+    "url": "https://github.com/charmbracelet/vhs",
+    "cover": "./picks/vhs.svg",
+    "note": "Write a terminal demo as a script, then render it as a GIF. When a command changes, edit one line and record the whole thing again.",
+    "noteCn": "给命令行项目录一段放进 README 的动图。敲字、停顿、回车都能写进脚本，下次改了命令，改一行就能重录。"
+  },
+  {
+    "type": "repo",
+    "title": "Excalidraw",
+    "author": "excalidraw",
+    "url": "https://github.com/excalidraw/excalidraw",
+    "cover": "./picks/sketch.svg",
+    "note": "A hand-drawn whiteboard for sketching the path of a request, from a button click to the database and back.",
+    "noteCn": "一块有手绘感的白板。试着从一次按钮点击画起，把请求如何经过前端、接口和数据库，再回到屏幕上的过程串起来。"
+  }
+]

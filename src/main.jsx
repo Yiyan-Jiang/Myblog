@@ -8,6 +8,7 @@ import { github, username, firstName } from './profile'
 import Turntable from './Turntable'
 import Weather from './Weather'
 import Blog from './Blog'
+import Companion from './companion/Companion'
 import Gallery from './Gallery'
 import { useBlogRoute } from './useBlogRoute'
 import { blogHome, galleryHome } from './routes'
@@ -216,7 +217,10 @@ function App() {
             route={route} follow={follow} setSearch={setSearch} active={active} />}
         </section>
       </div>
-      {active === 2 && !gallery && <BackToTop blog={blog} />}
+      {active === 2 && !gallery && <>
+        <Companion />
+        <BackToTop blog={blog} />
+      </>}
     </main>
   </Language.Provider>
 }

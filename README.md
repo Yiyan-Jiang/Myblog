@@ -36,6 +36,7 @@
 | --- | --- |
 | 唱片与音乐 | 选择一首歌或一组本地音频，调音量、切歌、拖进度。阅读时用右上角的小唱片暂停和继续。 |
 | 博客与手记 | 按时间浏览文章，用标题、正文或标签搜索。长文有章节目录，每篇文章都有独立链接。 |
+| Live2D 看板娘 | 博客左下角的大妖精会跟着光标看。点她打个招呼，或移到她身上，点减号收起。窄屏默认收起。 |
 | 项目与友链 | 从 GitHub 读取公开原创项目，优先展示精选仓库。也可以从侧栏进入画廊，或去友链拜访其他博客。 |
 | 画廊与放映 | 从湖畔往下翻，看看牌桌上的卡片翻面。拖动放映带选图，打开大图，或者让它自动播放。 |
 | 阅读偏好 | 切换中英文界面和明暗主题。浏览器会记住选择，文章保留原文。系统开启减少动态效果后，主要动画会停用。 |
@@ -74,10 +75,14 @@ npm run dev
 | [public/](public/) | `avatar.png` 为备用头像，`cover.jpg` 为唱片封面。网站图标另有 ICO、PNG 和触屏版本 |
 | [src/Weather.jsx](src/Weather.jsx) · [src/Turntable.jsx](src/Turntable.jsx) | Open-Meteo 的城市坐标、天气文案和唱片时钟的时区 |
 | [src/blogTabs.js](src/blogTabs.js) · [src/Blog.jsx](src/Blog.jsx) | 博客栏目、中英文文案、关于页和页脚 |
+| [src/companion/](src/companion/) · [public/daiyousei/](public/daiyousei/) | 看板娘交互、专用 WebGL 2 渲染器、模型和静态备用图 |
 | [blogs.json](blogs.json) | 友链的名称、网址及可选图标 |
+| [picks.json](picks.json) | 推荐分享，按列表顺序展示论文（`paper`）和 GitHub 项目（`repo`），含封面、原文链接和双语推荐语 |
 | [gallery.json](gallery.json) · [public/gallery/](public/gallery/) | 放映顺序、大图、缩略图和双语说明 |
 
 GitHub 头像和仓库数据由浏览器请求，接口暂时不可用时会使用本地备用内容。若要随本地构建打包音频，请参阅[音乐说明](src/music/README.md)。
+
+展开看板娘时，浏览器才会加载模型并从 Live2D 官网获取 Cubism Core 5.1。脚本完整性校验失败、网络不可用或设备不支持 WebGL 2 时，会显示静态立绘。制作工具和分层源图放在本地 `.local/`，构建和浏览网站都不依赖这个目录。
 
 ## 写作与发布
 
@@ -172,5 +177,7 @@ npm run preview -- --base=/Myblog/
 </details>
 
 ## 许可
+
+大妖精是《东方 Project》中的角色，相关二次创作请参阅[东方 Project 二次创作指南](https://touhou-project.news/guideline/)。模型和贴图不在 MIT 许可范围内。Cubism Core 由 Live2D Inc. 提供，适用 [Live2D 专有软件许可协议](https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html)。
 
 原创程序代码采用 [MIT 许可证](LICENSE)。文章、头像、插图、照片、音频和标志等素材的权利归各自权利人，复用时请替换或另行取得授权。构建产物中的 `licenses.txt` 包含随站点分发的第三方库和字体的许可声明。

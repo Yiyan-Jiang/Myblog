@@ -1,0 +1,48 @@
+main { --fairy-size:clamp(132px,12vw,206px) }
+.companion {
+  position:fixed; z-index:4; bottom:0; left:6px;
+  width:var(--fairy-size); aspect-ratio:1; pointer-events:none;
+}
+.companion button { pointer-events:auto }
+.fairy-portrait, .fairy-portrait canvas, .fairy-portrait img {
+  width:100%; height:100%; vertical-align:bottom;
+}
+.fairy-portrait {
+  position:absolute; inset:0; filter:drop-shadow(0 3px 6px #44254324);
+  animation:show-search .35s ease-out;
+}
+.fairy-portrait img { width:94%; height:94%; align-self:flex-end }
+.fairy-portrait:disabled { cursor:default }
+.fairy-toggle {
+  position:absolute; left:4px; top:8%; width:26px; height:26px;
+  border-radius:50%; overflow:hidden; border:1px solid var(--mint);
+  color:var(--accent); background:var(--surface); box-shadow:0 2px 8px #432c461c;
+}
+.fairy-toggle:hover { color:var(--accent); scale:1.07 }
+.companion[data-open="false"] {
+  left:14px; bottom:calc(16px + env(safe-area-inset-bottom)); width:44px;
+}
+.companion[data-open="false"] .fairy-toggle { inset:0; width:100%; height:100% }
+.fairy-toggle img { width:120%; margin-top:11px }
+@media (hover:hover) {
+  .companion[data-open="true"]:not(:hover,:focus-within) .fairy-toggle { opacity:0 }
+  .fairy-toggle { transition:opacity .2s ease,scale .2s ease }
+}
+@media (min-width:1001px) {
+  /* Keep the sidebar, reader and footer clear of the fixed character. */
+  .reading:has(.companion[data-open="true"]) .blog :is(.blog-width,.reader) {
+    --clearance:calc(var(--fairy-size) + 12px);
+    max-width:calc(100% - var(--clearance) - 4vw);
+    margin-left:max(var(--clearance),50% - var(--half-width,600px));
+  }
+  .reader { --half-width:570px }
+}
+@media (max-width:1000px) {
+  .companion { --fairy-size:124px }
+  .fairy-toggle { width:30px; height:30px }
+  .companion[data-open="false"] { left:-12px; width:40px }
+  .companion[data-open="false"] .fairy-toggle { padding-left:7px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fairy-portrait { animation:none }
+}
