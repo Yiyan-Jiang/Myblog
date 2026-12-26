@@ -1,0 +1,152 @@
+﻿/* The compass on the illustration is centred at 69.4% / 77%. */
+.card-table {
+  position:relative; isolation:isolate; height:100dvh; overflow:hidden;
+  display:flex; align-items:center; padding:64px 0 0 7vw;
+  color:#fff3d3; background:#172737;
+}
+.table-scene {
+  position:absolute; z-index:-1; inset:64px 0 0 auto; width:min(100%,calc((100dvh - 64px) * 1.7));
+  container-type:size;
+}
+.table-art {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,#000 15%);
+}
+.table-art img { display:block; width:100%; height:100% }
+/* The 1536 × 1024 painting has a 604 × 540 sun. Spin it before projecting
+   it into the ellipse so its rim stays still at every screen ratio. */
+.table-sun {
+  position:absolute; left:50.0651%; top:-.58594%; width:39.3229%; height:52.7344%;
+  filter:blur(.11cqw) drop-shadow(0 0 1.2cqw #ffd37373);
+}
+.table-sun image { transform-origin:center; animation:turn-sun 100s linear infinite }
+@keyframes turn-sun { to { transform:rotate(1turn) } }
+/* Both cutouts share a crop and pivot on the table edge. */
+.table-art .table-girl,.table-candles {
+  position:absolute; top:0; right:0; width:64.58333%; height:62.5%;
+  transform-origin:50% 96.25%;
+}
+.table-girl { filter:drop-shadow(0 .45cqw .6cqw #41301f52) }
+.table-candles { filter:blur(.075cqw) drop-shadow(0 .15cqw .3cqw #39271042) }
+.table-candles::after {
+  content:''; position:absolute; inset:0; mix-blend-mode:screen;
+  background:
+    radial-gradient(circle at 7% 72.5%,#fff39480,transparent 5cqw),
+    radial-gradient(circle at 13.4% 80.3%,#ffdf8073,transparent 4cqw),
+    radial-gradient(circle at 88.8% 79.4%,#ffdf8073,transparent 4cqw),
+    radial-gradient(circle at 95.6% 70.8%,#fff39480,transparent 5cqw);
+  animation:candlelight 3.6s ease-in-out infinite alternate;
+}
+@keyframes candlelight {
+  0%,58% { opacity:.46 }
+  32%,100% { opacity:.94 }
+  45%,74% { opacity:.68 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .table-art {
+    --x:var(--look-x,0);
+    --y:calc(var(--look-y,0) - var(--depth,0) * 3);
+  }
+  .table-sun {
+    transform:translate(calc(var(--x) * -.78cqw),calc(var(--y) * -.7cqh));
+    transition:transform .52s ease-out;
+  }
+  .table-girl {
+    transform:translateX(calc(var(--x) * .32cqw)) scaleY(calc(1 - var(--y) * .006));
+    transition:transform .38s ease-out;
+  }
+  .table-candles {
+    transform:translateX(calc(var(--x) * .8cqw)) scaleY(calc(1 - var(--y) * .025));
+    transition:transform .28s ease-out;
+  }
+}
+.table-copy { width:min(29vw,510px); text-wrap:pretty }
+.table-copy .film-label { color:#efbe70 }
+.table-copy h2 { margin:.35em 0; font:italic 400 min(5.7vw,10dvh)/1 Georgia,'Times New Roman',serif; letter-spacing:-.052em }
+.gallery-page .table-copy h2:lang(zh-CN) { font-size:min(4.7vw,8vh); margin:.55em 0 }
+.table-copy p { color:#d1ddda; font-size:clamp(15px,min(1.31vw,2.4vh),24px); line-height:1.7 }
+.table-copy p:lang(zh-CN) { line-height:2 }
+.table-spread {
+  position:absolute; left:69.4%; top:77%; width:min(11cqw,18cqh); aspect-ratio:2/3;
+  translate:-50% -50%; perspective:75cqw; perspective-origin:50% -5%;
+}
+.table-card,.card-light,.card-lift,.card-flip,.card-stars {
+  position:absolute; inset:0; border-radius:5% / 3.33%;
+}
+.table-card {
+  background:center/cover url('/gallery/star-card.svg'); backface-visibility:hidden;
+  box-shadow:0 2px #a77135,0 4px #402719,0 10px 17px #00151fc9;
+}
+.left-card { transform:translate(-143%,14%) rotateX(62deg) rotateZ(-16deg) scale(.94) }
+.right-card { transform:translate(143%,14%) rotateX(62deg) rotateZ(16deg) scale(.94) }
+.card-lift,.card-flip { transform-style:preserve-3d }
+.card-lift { transform:rotateX(62deg) }
+/* The table pitch stays fixed. Only the card's local long axis turns. */
+.card-flip { transform-origin:50% 50%; transform:rotateY(180deg) }
+.card-flip::before,.card-flip::after {
+  content:''; position:absolute; top:3%; bottom:3%; width:2px; background:#ffe7a2;
+  transform:rotateY(90deg); box-shadow:0 0 5px #ffd570;
+}
+.card-flip::before { left:-1px }
+.card-flip::after { right:-1px }
+.card-front { background-image:url('/gallery/sun-card.svg'); transform:translateZ(1px) }
+.card-reverse { transform:rotateY(180deg) translateZ(1px) }
+.card-light {
+  opacity:0; transform:rotateX(65deg) scale(1.55);
+  background:radial-gradient(ellipse,#fff1a4 0%,#ffc150a3 25%,#ffa03352 47%,transparent 69%);
+}
+.card-stars { pointer-events:none; transform:translateY(-54%) }
+.card-stars svg {
+  color:#ffe79a; width:11%; height:auto; position:absolute; top:50%; left:50%; opacity:0;
+  filter:drop-shadow(0 0 4px #ffbb42);
+}
+.card-table[data-active=true] .table-spread { animation:table-impact .24s ease-out }
+.card-table[data-active=true] :is(.left-card,.right-card) { animation:card-rattle .34s ease-out }
+.card-table[data-active=true] .card-lift { animation:lift-card 1.4s both }
+.card-table[data-active=true] .card-flip { transform:rotateY(0); animation:reveal-face 1.26s linear both }
+.card-table[data-active=true] .card-light { animation:light-table 1.4s both }
+.card-table[data-active=true] .card-flip .table-card {
+  animation:light-card 1.4s both;
+}
+.card-table[data-active=true] .card-stars svg { animation:star-burst 1s var(--delay) both }
+@keyframes table-impact {
+  0%,100% { transform:translateY(0) }
+  18% { transform:translateY(2.7%) }
+  44% { transform:translateY(-1.6%) }
+  70% { transform:translateY(.65%) }
+}
+@keyframes card-rattle {
+  0%,100% { translate:0 0 }
+  32% { translate:0 -5.5% }
+  64% { translate:0 0 }
+  81% { translate:0 -1.2% }
+}
+/* Quadratic flight with constant downward acceleration and a small landing bounce. */
+@keyframes lift-card {
+  0%,90% { transform:translateY(0) rotateX(62deg); animation-timing-function:cubic-bezier(.333,.667,.667,1) }
+  45% { transform:translateY(-87%) rotateX(62deg); animation-timing-function:cubic-bezier(.333,0,.667,.333) }
+  95% { transform:translateY(-1.1%) rotateX(62deg); animation-timing-function:cubic-bezier(.333,0,.667,.333) }
+  100% { transform:translateY(0) rotateX(62deg) }
+}
+@keyframes reveal-face { from { transform:rotateY(180deg) } to { transform:rotateY(0deg) } }
+@keyframes light-card {
+  12% { box-shadow:0 0 9px 4px #fff7b8,0 0 40px 10px #ffb83bdb,0 0 64px 20px #ff990055 }
+  45%,72% { box-shadow:0 0 4px 2px #fff5aa,0 0 18px 4px #ffc84fba,0 0 55px 12px #ffab304f }
+}
+@keyframes light-table { 0%,100% { opacity:0 } 12% { opacity:1 } 48% { opacity:.48 } 89% { opacity:.8 } }
+@keyframes star-burst {
+  0% { transform:rotate(var(--ray)) translateY(-4cqw) scale(0) }
+  35% { opacity:1 }
+  100% { transform:rotate(var(--ray)) translateY(-14cqw) scale(.35); opacity:0 }
+}
+@media (max-aspect-ratio:9/10) {
+  .card-table { align-items:flex-start; justify-content:center; padding:0 }
+  .table-scene { width:164vw; height:min(65dvh,108vw); inset:auto auto 0 50%; transform:translateX(-69.4%) }
+  .table-art { mask-image:linear-gradient(to bottom,transparent,#000 10%) }
+  .table-copy { position:absolute; top:calc(32px + (100dvh - min(65dvh,108vw)) / 2); translate:0 -50%; text-align:center; width:min(84vw,560px) }
+  .table-copy .film-label { justify-content:center; font-size:10px }
+  .table-copy .film-label i { display:none }
+  .table-copy h2,.gallery-page .table-copy h2:lang(zh-CN) { font-size:min(9vw,5.3dvh); margin:.38em 0 }
+  .table-copy br { display:none }
+  .table-copy p { font-size:clamp(13px,1.85dvh,18px); line-height:1.5 }
+}

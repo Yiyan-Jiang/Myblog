@@ -1,0 +1,71 @@
+.day {
+  --panel:#fff8fb;
+  --surface:#fffafd;
+  --dim:#716576;
+  --accent:#914768;
+  --rose:#b94d78;
+  --mint:#edb1cb;
+  color:#3b3544;
+}
+.day {
+  --edge-paint:linear-gradient(165deg,#ffd4e0,#eeb7d6 55%,#d8bfec);
+  --panel-paint:
+    radial-gradient(ellipse 40% 66% at -35% 50%,#f4bcd1 99.5%,transparent 100%),
+    radial-gradient(ellipse 80% 65% at 8% 25%,#ffe5f06b,transparent),
+    linear-gradient(112deg,transparent 62%,#eae1ff57), var(--panel);
+}
+.day .side::after {
+  background-image:radial-gradient(#dc9bb195 1px,transparent 1.4px);
+}
+.day .avatar { background:linear-gradient(145deg,#f1b4c9,#c8b0da); box-shadow:0 6px 16px #66364e1c }
+.day .identity strong {
+  color:#403644; background:linear-gradient(white,white) padding-box,linear-gradient(145deg,#f4b4d2,#c6afe1) border-box;
+  box-shadow:0 3px 9px #68395519;
+}
+.day .identity strong svg { background:var(--rose) }
+.day .identity:hover strong svg { background:var(--accent) }
+.day .location svg,.day .forecast svg { color:var(--rose) }
+.day .location svg:first-child { color:var(--blog-ink) }
+.day .forecast { border-color:#c087a047 }
+.day .forecast svg:last-child { color:#6179b1 }
+.day .sky .cloud { color:#759cbe; fill:#e5f4ff }
+.day .sky svg { color:#dfa548; fill:#ffdc82 }
+.day .stage em,.day .theme,.day .vinyl time { color:var(--rose) }
+.day .stage a:hover,.day .stage button:hover { color:var(--accent) }
+.day nav [aria-current] { background:#f7d5e4; color:#753b58 }
+.day nav > :hover { background-color:#f9e5ee }
+.day .theme::after { border-color:#edb8cf }
+.day .vinyl { box-shadow:0 2cqw 4cqw #5854762b,0 .6cqw 1cqw #67395216 }
+.day .player button:first-child { background:#f7c4db }
+.day .player button.play { background:#e5c9f5 }
+.day .player button:nth-child(3) { background:#bce7ed }
+.day .player button:last-child { color:#725b75 }
+.day .timeline input { --fill:linear-gradient(90deg,#e398bb,#b9ace9 60%,#88cbd6) }
+.day .timeline input:enabled { background:linear-gradient(to right,transparent var(--progress),#e6d9e4 var(--progress)),var(--fill) }
+.day .playlist button[aria-current=true],.day .add { color:var(--accent) }
+.day .tracks { border-color:#94527838 }
+.day .rail::before { background:#fff9fcad }
+.day .search input { color:var(--blog-ink); color-scheme:light }
+.day .search input::placeholder { color:#746478 }
+.day .blog { background-color:#fff9fc }
+.day .blog-tabs,.day .blog-search { background-color:var(--surface) }
+.day .blog-search { background:#f6edf3 }
+.night { --accent:#9ae7d5; --blog-ink:#f5f0f5 }
+.night .blog { background:#1b1b25 }
+.night .blog article,.night .post-list,.night .topics,.night .blog-tabs,.night .recent,.night .friend,.night .share-placeholder,.night .blog-search {
+  background:#242530; border-color:#393a4a;
+}
+.night .blog article p,.night .blog-meta,.night .blog-tabs a,.night .blog article footer,.night .recent time {
+  color:#d1c8d7;
+}
+.night .blog-tabs a[aria-current],.night .post-tags button,.night .topics button,.night .blog a:hover { color:var(--mint) }
+.night .blog article footer { border-color:#393a4a }
+.night .blog-avatar { border-color:#242530 }
+.night .blog-search input { color-scheme:dark }
+.night .post-art { mix-blend-mode:normal }
+.night .blog-banner { filter:brightness(.75) }
+.night .blog-tabs a[aria-current] { border-color:var(--mint) }
+@media (max-width:800px), (max-aspect-ratio:10/11), (max-height:555px) {
+  .day .home { background:linear-gradient(transparent 55px,var(--panel) 55px) }
+  .day .projects .content { border-top-color:#8f6a812b }
+}

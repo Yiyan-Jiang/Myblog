@@ -1,0 +1,68 @@
+[
+  {
+    "src": "./gallery/tram.webp", "thumb": "./gallery/tram-thumb.webp",
+    "title": "Coastbound", "cn": "沿海列车",
+    "note": "An orange tram crosses the bay. For a few seconds the water fills every window, and the train seems to be sailing.",
+    "noteCn": "橘色电车驶过海湾。有那么几秒，每一扇车窗里都是海，整列车像是在水面上航行。"
+  },
+  {
+    "src": "./gallery/poppies.webp", "thumb": "./gallery/poppies-thumb.webp",
+    "title": "Paper petals", "cn": "纸一样的花瓣",
+    "note": "From down here, the poppies are taller than the clouds. The afternoon sun shines through their creases.",
+    "noteCn": "躺在草丛里看，虞美人比云还高。午后的阳光穿过花瓣上细小的褶皱。"
+  },
+  {
+    "src": "./gallery/lanterns.webp", "thumb": "./gallery/lanterns-thumb.webp",
+    "title": "Two moons", "cn": "两个月亮",
+    "note": "One moon above the pines, another in the boat. A handful of fireflies drift between them.",
+    "noteCn": "松林上方有一轮月亮，小船里也有一轮。几只萤火虫在它们之间慢慢地飞。"
+  },
+  {
+    "src": "./gallery/citrus.webp", "thumb": "./gallery/citrus-thumb.webp",
+    "title": "Yuzu soda", "cn": "柚子汽水",
+    "note": "The ice clicks against the glass. Stripes of sunlight from the shutters creep across the table until they reach the sea.",
+    "noteCn": "冰块碰着杯壁，叮当一响。百叶窗漏下的光一格一格爬过桌面，连上了海。"
+  },
+  {
+    "src": "./gallery/whale.webp", "thumb": "./gallery/whale-thumb.webp",
+    "title": "High tide", "cn": "天空涨潮了",
+    "note": "Just before sunset, the tide rose above the rooftops. A whale surfaced in the pink clouds to take a breath.",
+    "noteCn": "日落前，潮水漫过了屋顶。一头鲸从粉色的云里浮上来，换了一口气。"
+  },
+  {
+    "src": "./gallery/observatory.webp", "thumb": "./gallery/observatory-thumb.webp",
+    "title": "Night shift", "cn": "山顶值夜",
+    "note": "A single window glows in the observatory. By the time the kettle boils, a shooting star has crossed the ridge.",
+    "noteCn": "天文台只亮着一扇窗。等水烧开的工夫，一颗流星已经划过山脊。"
+  },
+  {
+    "src": "./gallery/wind.webp", "thumb": "./gallery/wind-thumb.webp",
+    "title": "A loose thread", "cn": "放线",
+    "note": "A red kite pulls at the sky. Follow its tail across the hill, past the daisies and out of sight.",
+    "noteCn": "红风筝牵着一小片天空。目光跟着它的尾巴，越过雏菊和山坡，一直飞到看不见的地方。"
+  },
+  {
+    "src": "./gallery/rain.webp", "thumb": "./gallery/rain-thumb.webp",
+    "title": "Still raining", "cn": "雨还没停",
+    "note": "Someone left a clear umbrella against a bicycle. I’m waiting for the blue of the street to turn the color of the café.",
+    "noteCn": "有人把透明雨伞靠在自行车旁。我在窗边等着，等街道的蓝慢慢染上咖啡馆的暖色。"
+  },
+  {
+    "src": "./gallery/lake.webp", "thumb": "./gallery/lake-thumb.webp",
+    "title": "Lake of Mist", "cn": "雾之湖",
+    "note": "For a moment the mist lifts. Sunlight catches the edges of a fairy’s wings and scatters across the lilies.",
+    "noteCn": "雾散开了一小会儿。阳光在大妖精的翅尖上停了停，碎成一湖睡莲间的光点。"
+  },
+  {
+    "src": "./gallery/snow.webp", "thumb": "./gallery/snow-thumb.webp",
+    "title": "North light", "cn": "雪夜微光",
+    "note": "The last set of tracks leads to a red cabin. Over the roof, the northern lights fold and unfold like silk.",
+    "noteCn": "最后一行脚印通向红色的小木屋。屋顶上空，极光像绸缎一样，一层层展开。"
+  },
+  {
+    "src": "./gallery/tide.webp", "thumb": "./gallery/tide-thumb.webp",
+    "title": "Adrift", "cn": "漂流",
+    "note": "A yellow kayak hangs between two shades of blue. Underneath it, a shadow keeps perfectly still.",
+    "noteCn": "一叶黄色小艇停在两种蓝的交界处。水面下，它的影子一动不动。"
+  }
+]
