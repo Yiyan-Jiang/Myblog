@@ -151,13 +151,11 @@ nav [aria-current] { color: #162d27; background: var(--mint); font-weight: 650 }
   color:#181e25; display:flex; align-items:center; justify-content:center; flex-direction:column;
   box-shadow:inset 0 1px 0 #ffffff80;
 }
-a.caption:hover { color:#12362e; background:#ffffffe8 }
 .caption strong {
   max-width:93%; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;
   text-transform:uppercase; font-size:3.18cqw; font-weight:850; letter-spacing:.025em;
 }
 .caption span { display:flex; align-items:center; gap:.6cqw; font-size:1.92cqw; margin-top:.35cqw; font-weight:600; font-variant-numeric:tabular-nums }
-.caption svg { width:2cqw; height:2cqw }
 .playlist {
   position:absolute; width:min(340px,98%); right:0; bottom:37%; z-index:5;
   padding:16px 22px; border-radius:24px; font-size:15px;
@@ -390,7 +388,6 @@ em { font-style:normal; color:var(--mint) }
   .caption { width:65%; left:17.5%; bottom:11.5%; height:13% }
   .caption strong { font-size:3.5cqw }
   .caption span { font-size:2.6cqw }
-  .caption svg { width:2.8cqw; height:2.8cqw }
   .playlist { bottom:40%; padding:10px 16px; font-size:14px }
   .side { position:relative; width:100%; transform:none; background:var(--panel); overflow:visible; border-radius:0 }
   .panel {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from './preferences'
 import { createPortal } from 'react-dom'
-import { ArrowUpRight, AudioLines, ListMusic, Pause, Play, Plus, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
+import { AudioLines, ListMusic, Pause, Play, Plus, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
 
 const bundled = import.meta.glob('./music/*.{mp3,m4a,ogg,wav,aac,flac,opus,MP3,M4A,OGG,WAV,AAC,FLAC,OPUS}', {
   eager: true, query: '?url', import: 'default',
@@ -153,17 +153,10 @@ export default function Player({ setPaused, compact }) {
         </div>
         <button ref={trigger} aria-label={t('Playlist', '播放列表')} aria-expanded={open} onClick={() => setOpen(!open)}><ListMusic /></button>
       </div>
-      {track ? (
-        <div className="caption" aria-live="polite">
-          <strong title={track.title}>{track.title}</strong>
-          <span className="title">{message || (clock(position) + ' / ' + clock(duration))}</span>
-        </div>
-      ) : (
-        <a className="caption" href="https://www.bilibili.com/video/BV1CdsueXEmp/" target="_blank" rel="noreferrer">
-          <strong>Lonely Dreaming Girl</strong>
-          <span>Tamaonsen · {t('View on Bilibili', '前往哔哩哔哩')} <ArrowUpRight /></span>
-        </a>
-      )}
+      <div className="caption" aria-live="polite">
+        <strong title={track?.title}>{track?.title || t('Waiting for music', '等待插入音乐')}</strong>
+        {track && <span className="title">{message || (clock(position) + ' / ' + clock(duration))}</span>}
+      </div>
     </section>
   )
 }
