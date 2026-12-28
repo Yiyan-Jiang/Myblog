@@ -3,6 +3,47 @@ import { isReading } from './routes'
 
 const clamp = value => Math.min(1, Math.max(0, value))
 
+// The two landing screens move independently of the document below them.
+// Only update the moving layers. Inherited progress variables would also
+// invalidate every nested gradient, mask, icon and text node on every frame.
+function landingMotion(scene, home, projects) {
+  const deck = scene.querySelector('.deck')
+  const backdrop = scene.querySelector('.backdrop')
+  const haze = scene.querySelector('.haze')
+  const cover = scene.querySelector('.cover')
+  const orbit = scene.querySelector('.orbit')
+  const intro = home.querySelector('.content')
+  const welcome = projects.querySelector('.content')
+  let lastProgress, lastEnter, wasStacked
+  return (p, enter, stacked) => {
+    if (lastEnter !== enter || wasStacked !== stacked) {
+      const dock = stacked ? 0 : enter
+      deck.style.setProperty('--enter', dock)
+      backdrop.style.transform = `translate3d(0,${-100 * dock}%,0)`
+      projects.style.translate = `0 ${-100 * dock}%`
+      lastEnter = enter
+    }
+    if (lastProgress === p && wasStacked === stacked) return
+    if (stacked && !wasStacked) {
+      for (const el of [deck, home, projects, intro, welcome]) el.style.removeProperty('transform')
+      intro.style.opacity = welcome.style.opacity = ''
+    }
+    wasStacked = stacked
+    lastProgress = p
+    const push = clamp((p - .1) / .8)
+    haze.style.transform = `translate(${8 - 14 * push}%, ${-6 * p}%)`
+    cover.style.transform = orbit.style.transform = `rotate(${-36 * push}deg)`
+    if (stacked) return
+    deck.style.transform = `translate3d(calc((var(--deck-end) - 70vw) * ${push}),0,0)`
+    home.style.transform = `translate3d(${-100 * push}%,0,0)`
+    projects.style.transform = `translate3d(${100 * (1 - push)}%,0,0)`
+    intro.style.transform = `translate3d(0,${-100 * p}%,0)`
+    welcome.style.transform = `translate3d(0,${100 * (1 - p)}%,0)`
+    intro.style.opacity = 1 - .95 * p
+    welcome.style.opacity = .05 + .95 * p
+  }
+}
+
 // The first two pages snap. The blog has its own scroll area until a nav click.
 export function usePageScroll(lang) {
   const [refs] = useState(() => ({
@@ -23,6 +64,8 @@ export function usePageScroll(lang) {
     const journal = refs.blog.current
     const slot = refs.slot.current
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const moveLanding = landingMotion(scene, home, projects)
+    let previousPage, previousStacked
     let stacked, height, current, frame, timer, displayed = 0, moving = false
 
     function render(progress) {
@@ -32,15 +75,17 @@ export function usePageScroll(lang) {
       const page = stacked
         ? enter ? 2 : Number(projects.getBoundingClientRect().top < innerHeight * .55)
         : enter === 1 ? 2 : Number(p >= .5)
-      setActive(page)
-      home.inert = page === 2 || (!stacked && page !== 0)
-      projects.inert = page === 2 || (!stacked && page !== 1)
-      disc.inert = page === 2
-      rail.inert = page === 2
-      journal.inert = !stacked && page !== 2
-      scene.style.setProperty('--p', p)
-      scene.style.setProperty('--push', clamp((p - .1) / .8))
-      root.style.setProperty('--enter', enter)
+      if (page !== previousPage || stacked !== previousStacked) {
+        previousPage = page
+        previousStacked = stacked
+        setActive(page)
+        home.inert = page === 2 || (!stacked && page !== 0)
+        projects.inert = page === 2 || (!stacked && page !== 1)
+        disc.inert = page === 2
+        rail.inert = page === 2
+        journal.inert = !stacked && page !== 2
+      }
+      moveLanding(p, enter, stacked)
     }
 
     function settle(page) {
@@ -63,7 +108,10 @@ export function usePageScroll(lang) {
       function tick(now) {
         const t = duration ? clamp((now - started) / duration) : 1
         const progress = t === 1 ? page : start + distance * t * t * (3 - 2 * t)
-        window.scrollTo(0, Math.round(progress * height))
+        // The fixed stage already supplies all motion before the blog enters.
+        if (progress > 1 || displayed > 1 || t === 1) {
+          window.scrollTo(0, Math.round(progress * height))
+        }
         render(progress)
         if (t < 1) frame = requestAnimationFrame(tick)
         else {

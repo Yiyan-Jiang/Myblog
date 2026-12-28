@@ -1,11 +1,10 @@
 :root { --nav-height:64px; --mini-size:44px; --mini-right:26px }
-main { --enter:0; --accent:#97607f; --blog-ink:#403b49; height:auto; padding-top:200vh }
+main { --accent:#97607f; --blog-ink:#403b49; height:auto; padding-top:200vh }
 .stage {
   z-index:2; background:transparent; --deck-end:30vw;
   --dock-x:calc(100vw - var(--deck-end) - var(--mini-right) - var(--mini-size) / 2);
 }
-.backdrop { transform:translateY(calc(-100% * var(--enter))) }
-.stage .projects { translate:0 calc(-100% * var(--enter)) }
+.deck { --enter:0 }
 .deck .rail,.stage .caption,.player, .orbit,.spark,.rim-dot,.theme,.vinyl time {
   opacity:clamp(0, 1 - var(--enter) * 3, 1);
 }
@@ -305,7 +304,7 @@ html:has(main.reading) { overflow-y:hidden; overscroll-behavior-y:none; overflow
 
 @media (max-width: 800px), (max-aspect-ratio: 10/11), (max-height: 555px) {
   main { padding-top:0 }
-  .stage { --enter:0; --dock-x:0px; --dock-y:0px; --dock-scale:1; --bar-y:0px; background:var(--panel) }
+  .stage { --dock-x:0px; --dock-y:0px; --dock-scale:1; --bar-y:0px; background:var(--panel) }
   .deck header { position:absolute }
   .deck nav > * { padding-inline:clamp(6px,1.8vw,16px); gap:4px }
   .deck header::before { inset:0; width:100%; height:100% }

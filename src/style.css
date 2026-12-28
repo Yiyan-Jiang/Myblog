@@ -20,21 +20,20 @@ svg { flex: none }
 main { height: 200vh; --panel: #23262d; --surface: #24282e }
 .night { --panel: #141722; --surface: #151824; --mint: #87e7ed }
 .stage {
-  --p: 0; --push: 0;
   --disc: min(48vw, 69vh);
   position: fixed; inset:0; height: 100vh; overflow: clip;
   isolation: isolate; background: #b4e7d0;
 }
-.backdrop, .backdrop::before, .backdrop::after { position: absolute; inset: 0; z-index: -1; content: '' }
+.backdrop, .haze, .backdrop::after { position: absolute; inset: 0; z-index: -1; content: '' }
 .backdrop {
   overflow: hidden;
   background: linear-gradient(125deg,#91dacf,#fcf6ca 55%,#abebcf);
 }
-.backdrop::before {
-  inset: -8%; background: url('/cover.jpg') 50% 43% / cover;
-  filter: blur(28px) saturate(1.15); opacity: .62;
-  transform: translate(calc(8% - 14% * var(--push)), calc(-6% * var(--p)));
+.haze {
+  inset:-8%; width:116%; height:116%; opacity:.62;
+  transform:translateX(8%);
 }
+.haze:not([data-ready]) { background:url('/cover.jpg') 50% 43% / cover; filter:blur(28px) saturate(1.15) }
 .backdrop::after {
   background:
     radial-gradient(circle at 87% 78%,#72e4bd99,transparent 32%),
@@ -45,7 +44,6 @@ main { height: 200vh; --panel: #23262d; --surface: #24282e }
 .night .backdrop::after { background-color:#122532de; background-blend-mode:soft-light }
 .deck {
   width: 56vw; height: 100%; position: absolute; left: 42%; top: 0;
-  transform:translateX(calc((var(--deck-end) - 70vw) * var(--push)));
   display: flex; align-items: center; justify-content: space-evenly; flex-direction: column;
   z-index: 2; pointer-events: none;
 }
@@ -76,8 +74,8 @@ nav [aria-current] { color: #162d27; background: var(--mint); font-weight: 650 }
 }
 .cover {
   inset:1.95%; background:#96c995; overflow:hidden;
-  transform:rotate(calc(var(--push) * -36deg));
 }
+main:not(.reading) .stage :is(.orbit,.cover) { will-change:transform }
 .cover img { width:100%; height:100%; animation:spin 72s linear infinite; user-select:none }
 @keyframes spin { to { transform:rotate(1turn) } }
 .paused .cover img { animation-play-state:paused }
@@ -98,7 +96,7 @@ nav [aria-current] { color: #162d27; background: var(--mint); font-weight: 650 }
 }
 .theme svg { width:48%; height:48% }
 .theme:hover { scale:1.07; color:white }
-.orbit { inset:-3%; border: 1.5px solid #fff9; transform: rotate(calc(-36deg * var(--push))) }
+.orbit { inset:-3%; border: 1.5px solid #fff9 }
 .orbit::before {
   content:''; inset:-3.5%; border: 1px dashed #ffffffe0;
   mask-image: conic-gradient(black 6%,transparent 15% 28%,black 35% 47%, transparent 58% 68%, black 80%);
@@ -195,11 +193,10 @@ nav [aria-current] { color: #162d27; background: var(--mint); font-weight: 650 }
 .search svg { height:56%; stroke-width:2.6 }
 
 .side {
-  --index:0; --away:calc(var(--p) - var(--index)); position: absolute; inset:0 auto 0 0;
-  transform:translateX(calc(100% * (var(--index) - var(--push))));
+  position: absolute; inset:0 auto 0 0;
   overflow:clip; width:50%;
 }
-.projects { --index:1; left:auto; right:0 }
+.projects { left:auto; right:0 }
 .night {
   --edge-paint:linear-gradient(165deg,#bafac8,#62ecc9 58%,#4dc9ce);
   --panel-paint:
@@ -233,8 +230,6 @@ nav [aria-current] { color: #162d27; background: var(--mint); font-weight: 650 }
 }
 .content {
   position:relative; width:42vw; height:100%; display:grid; place-items:center;
-  transform:translateY(calc(-100% * var(--away)));
-  opacity:calc(1 - .95 * max(var(--away), -1 * var(--away)));
 }
 .identity,.identity strong,.location { display:flex; align-items:center }
 .home .content {
@@ -300,7 +295,7 @@ em { font-style:normal; color:var(--mint) }
   --offset-y:3px;
   position:absolute; left:calc(55% + var(--offset-x)); top:calc(77% + var(--offset-y));
   transform:translate(-50%,-50%);
-  width:min(4.8em,30vw); height:auto; fill:none; stroke:currentColor; stroke-width:1.6;
+  width:min(4.8em,30vw); aspect-ratio:1;
   pointer-events:none; opacity:.22;
   /* Feather the outer edge and leave a quiet area behind the greeting and social icons. */
   mask-image:
@@ -309,13 +304,14 @@ em { font-style:normal; color:var(--mint) }
   mask-composite:intersect;
 }
 .night .ripples { opacity:.15 }
-.ripples circle { transform-box:fill-box; transform-origin:center; animation:spread 10s linear infinite }
+.ripples i { position:absolute; inset:.5%; border-radius:50%; border:3px solid; animation:spread 10s linear infinite }
 @keyframes spread {
   from { transform:scale(.04); opacity:0 }
-  14% { opacity:1 }
-  to { transform:scale(1); opacity:.3 }
+  14%,40% { opacity:1 }
+  63% { opacity:.56 }
+  to { transform:scale(1); opacity:.16 }
 }
-.home[inert] .ripples circle { animation-play-state:paused }
+.stage .side[inert] :is(.ripples i,.wave,.social-icons > * > span,.welcome-notes svg) { animation-play-state:paused }
 .wave {
   display:inline-block; margin-left:.06em; font:1em/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
   transform-origin:72% 80%; animation:wave-hand 3.6s ease-in-out infinite;

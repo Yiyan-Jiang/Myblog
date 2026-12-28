@@ -6,6 +6,7 @@ import '@fontsource-variable/outfit'
 import { useGitHub } from './github'
 import { github, username, firstName } from './profile'
 import Turntable from './Turntable'
+import CoverHaze from './CoverHaze'
 import Weather from './Weather'
 import Blog from './Blog'
 import Companion from './companion/Companion'
@@ -134,11 +135,11 @@ function Intro({ profile }) {
       <div className="greeting">
         <h1 lang="en">Hey, I'm <span className="wave" aria-hidden="true">👋</span>
           <em>{firstName}<span className="name-dot">.
-            <svg className="ripples" viewBox="0 0 200 200" aria-hidden="true">
+            <span className="ripples" aria-hidden="true">
               {[0, 1, 2, 3, 4].map(i =>
-                <circle key={i} cx="100" cy="100" r="99" vectorEffect="non-scaling-stroke" style={{ animationDelay: `-${i * 2}s` }} />
+                <i key={i} style={{ animationDelay: `-${i * 2}s` }} />
               )}
-            </svg>
+            </span>
           </span></em>
         </h1>
         <SocialIcons />
@@ -201,7 +202,7 @@ function App() {
   return <Language.Provider value={lang}>
     <main ref={refs.root} className={(night ? 'night' : 'day') + (active === 2 ? ' reading' : '')}>
       <div className="stage" ref={refs.stage}>
-        <div className="backdrop" />
+        <div className="backdrop"><CoverHaze /></div>
         <div className="deck">
           <Navigation ref={refs.header} active={active} goTo={navigate} gallery={gallery} live={live} follow={follow} />
           <Turntable ref={refs.disc} night={night} setNight={setNight} compact={active === 2} playing={playing} setPlaying={setPlaying} />
