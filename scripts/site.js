@@ -40,7 +40,7 @@ export function staticSite() {
     generateBundle: {
       order: 'post',
       async handler(_, bundle) {
-        const paths = ['gallery', 'blog', 'blog/search', ...tabs.map(([id]) => 'blog/' + id),
+        const paths = ['gallery', 'live2d', 'blog', 'blog/search', ...tabs.map(([id]) => 'blog/' + id),
           ...content.posts.map(post => 'blog/post/' + post.slug)]
         for (const path of paths) {
           this.emitFile({ type: 'asset', fileName: path + '/index.html', source: bundle['index.html'].source })

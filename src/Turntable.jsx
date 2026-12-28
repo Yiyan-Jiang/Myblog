@@ -18,7 +18,7 @@ function Clock() {
   </time>
 }
 
-export default function Turntable({ ref, night, setNight, compact }) {
+export default function Turntable({ ref, night, setNight, compact, playing, setPlaying }) {
   const { t } = useLanguage()
   const [paused, setPaused] = useState(false)
   return (
@@ -34,7 +34,7 @@ export default function Turntable({ ref, night, setNight, compact }) {
       </button>
       <i className="spark s1" /><i className="spark s2" />
       <i className="spark s3" /><i className="spark s4" />
-      <Player setPaused={setPaused} compact={compact} />
+      <Player setPaused={setPaused} compact={compact} playing={playing} setPlaying={setPlaying} />
     </div>
   )
 }

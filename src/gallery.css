@@ -155,7 +155,7 @@
   .arc-copy button { padding:5px 10px; font-size:11px }
 }
 @media (max-aspect-ratio:1/1) {
-  .blog.gallery-page { --focus:68% }
+  .blog.gallery-page { --focus:73% }
   .gallery-heading { top:auto; bottom:27%; transform:translateY(calc(var(--drift) * .16)); text-shadow:0 2px 16px #24305c99 }
   .gallery-hero::after { background:radial-gradient(ellipse 88% 35% at 0 69%,#25345680,transparent) }
   .gallery-hero .fairy-layer { height:84%; bottom:3% }

@@ -14,7 +14,7 @@ function clock(seconds) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
 }
 
-export default function Player({ setPaused, compact }) {
+export default function Player({ setPaused, compact, playing, setPlaying }) {
   const { t } = useLanguage()
   const audio = useRef(null)
   const picker = useRef(null)
@@ -23,7 +23,6 @@ export default function Player({ setPaused, compact }) {
   const localUrls = useRef([])
   const [tracks, setTracks] = useState(library)
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(false)
   const [open, setOpen] = useState(false)
   const [muted, setMuted] = useState(false)
   const [position, setPosition] = useState(0)

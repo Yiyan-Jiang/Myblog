@@ -21,17 +21,18 @@ function loadCore() {
 }
 
 async function asset(file, signal) {
-  const response = await fetch('./daiyousei/' + file, { signal })
+  const response = await fetch(file, { signal })
   if (!response.ok) throw new Error(file + ' ' + response.status)
   return response
 }
 
-export async function loadModel(canvas, signal) {
-  const { FileReferences: files } = await (await asset('Daiyousei.model3.json', signal)).json()
+export async function loadModel(canvas, signal, folder = 'daiyousei') {
+  const read = name => asset('./' + folder + '/' + name, signal)
+  const { FileReferences: files } = await (await read('Daiyousei.model3.json')).json()
   const [core, data, texture] = await Promise.all([
     loadCore(),
-    asset(files.Moc, signal).then(response => response.arrayBuffer()),
-    asset(files.Textures[0], signal).then(response => response.blob()),
+    read(files.Moc).then(response => response.arrayBuffer()),
+    read(files.Textures[0]).then(response => response.blob()),
   ])
   signal.throwIfAborted()
   const bitmap = await createImageBitmap(texture, { premultiplyAlpha: 'premultiply' })
@@ -51,12 +52,12 @@ export async function loadModel(canvas, signal) {
     renderer = makeRenderer(canvas, model, bitmap)
     return {
       dispose,
-      draw(pose) {
+      draw(pose, dress) {
         for (const [i, name] of params.ids.entries()) {
           params.values[i] = pose[name] ?? params.defaultValues[i]
         }
         model.update()
-        renderer.draw()
+        renderer.draw(dress)
       },
     }
   } catch (error) {
@@ -93,11 +94,18 @@ function makeRenderer(canvas, model, bitmap) {
     precision mediump float;
     uniform sampler2D atlas;
     uniform float opacity;
+    uniform vec3 dress;
     in vec2 texCoord;
     out vec4 color;
     void main(){
-      color = texture(atlas, texCoord) * opacity;
+      color = texture(atlas, texCoord, -.35) * opacity;
       if (color.a < .02) discard;
+      if (dress.r > 0.) {
+        // Only the indigo fabric on the body mesh. Keep white sleeves and gold trim.
+        float blue = color.b - max(color.r, color.g);
+        float fabric = smoothstep(.035, .16, blue / color.a);
+        color.rgb = mix(color.rgb, dress * color.b, fabric);
+      }
     }`)
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -109,6 +117,8 @@ function makeRenderer(canvas, model, bitmap) {
   const { PixelsPerUnit, CanvasWidth } = model.canvasinfo
   gl.uniform1f(gl.getUniformLocation(program, 'scale'), 1.88 * PixelsPerUnit / CanvasWidth)
   const opacity = gl.getUniformLocation(program, 'opacity')
+  const tint = gl.getUniformLocation(program, 'dress')
+  const original = [0, 0, 0]
   const atlas = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, atlas)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap)
@@ -140,7 +150,8 @@ function makeRenderer(canvas, model, bitmap) {
     return { vao, positions, mask: d.masks[i][0], writes: masks.has(i) }
   })
   return {
-    draw() {
+    draw(dress) {
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
       gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
       meshes.forEach(({ vao, positions, mask, writes }, i) => {
         if (!d.opacities[i]) return
@@ -150,6 +161,7 @@ function makeRenderer(canvas, model, bitmap) {
         gl.bindBuffer(gl.ARRAY_BUFFER, positions)
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, d.vertexPositions[i])
         gl.uniform1f(opacity, d.opacities[i])
+        gl.uniform3fv(tint, dress && d.ids[i] === 'Body' ? dress : original)
         gl.drawElements(gl.TRIANGLES, d.indexCounts[i], gl.UNSIGNED_SHORT, 0)
       })
     },

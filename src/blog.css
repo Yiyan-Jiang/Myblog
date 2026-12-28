@@ -363,7 +363,7 @@ html:has(main.reading) { overflow-y:hidden; overscroll-behavior-y:none; overflow
   .reading .deck nav > * { font-size:0; gap:0; padding:6px; height:32px }
   .reading .deck nav > * svg { width:18px; height:18px }
 }
-@media (max-width:510px) {
+@media (max-width:550px) {
   .reading .blog-search { width:34px; height:34px; position:relative; justify-content:center }
   .blog-search input { position:absolute; inset:0; height:100%; cursor:pointer; opacity:0 }
   .reading .blog-search:focus-within { position:fixed; inset:12px 76px auto 10px; width:auto; height:40px; z-index:1 }
@@ -376,11 +376,15 @@ html:has(main.reading) { overflow-y:hidden; overscroll-behavior-y:none; overflow
   .deck nav > a svg:first-child { display:none }
   .reading .deck nav > a svg:first-child { display:block }
 }
-@media (max-width:360px) {
+@media (max-width:380px) {
   .reading .deck nav { gap:0 }
   .reading .deck nav > * { padding-inline:4px }
   .blog-tools { right:68px }
   .blog-tools .language { width:62px }
+  .reading .deck nav > * { padding-inline:3px }
+  .reading .blog-search { width:27px }
+  main:not(.reading) .deck nav > * { padding-inline:4px; gap:2px }
+  main:not(.reading) .deck nav svg { display:none }
 }
 
 .blog:has(.blog-ending) { padding-bottom:0 }

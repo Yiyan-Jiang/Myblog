@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, useLayoutEffect, useState } from 'react'
 import { usePageScroll } from './usePageScroll'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, House, Images, MapPin, Moon, Music2, Music4, Search, Sparkle, Sun } from 'lucide-react'
@@ -11,12 +11,14 @@ import Blog from './Blog'
 import Companion from './companion/Companion'
 import Gallery from './Gallery'
 import { useBlogRoute } from './useBlogRoute'
-import { blogHome, galleryHome } from './routes'
+import { blogHome, galleryHome, liveHome } from './routes'
 import { Language, useLanguage, usePreference } from './preferences'
 import './style.css'
 import './blog.css'
 import './theme.css'
 import './gallery.css'
+
+const Room = lazy(() => import('./room/Room'))
 
 function GitHubIcon() {
   return <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -24,24 +26,25 @@ function GitHubIcon() {
   </svg>
 }
 
-function Navigation({ ref, active, goTo, gallery, follow }) {
+function Navigation({ ref, active, goTo, gallery, live, follow }) {
   const { t } = useLanguage()
   return <header ref={ref}>
     <nav aria-label={t('Main', '主导航')}>
       <button aria-current={active !== 2 ? 'page' : undefined} onClick={() => goTo(0)}><House />{t('Welcome', '欢迎')}</button>
-      <button aria-current={active === 2 && !gallery ? 'page' : undefined} onClick={() => goTo(2)}><BookOpen />{t('Blog', '博客')}</button>
+      <button aria-current={active === 2 && !gallery && !live ? 'page' : undefined} onClick={() => goTo(2)}><BookOpen />{t('Blog', '博客')}</button>
       <a href={galleryHome} onClick={follow} aria-current={gallery ? 'page' : undefined}><Images />{t('Gallery', '画廊')}</a>
+      <a href={liveHome} onClick={follow} aria-current={live ? 'page' : undefined}><Sparkle />Live2D</a>
       <a href={github} target="_blank" rel="noreferrer"><GitHubIcon />GitHub<ArrowUpRight className="external" /></a>
     </nav>
   </header>
 }
 
-function BlogTools({ gallery, search, setSearch, setLang, night, setNight }) {
+function BlogTools({ showSearch, search, setSearch, setLang, night, setNight }) {
   const { t } = useLanguage()
   const themeLabel = night ? t('Switch to day mode', '切换到白天模式') : t('Switch to night mode', '切换到黑夜模式')
   const languageLabel = t('切换到中文', 'Switch to English')
   return <div className="blog-tools">
-    {!gallery && <form className="blog-search" role="search" onSubmit={event => {
+    {showSearch && <form className="blog-search" role="search" onSubmit={event => {
       event.preventDefault()
       if (!search.trim()) setSearch('')
       event.currentTarget.querySelector('input').blur()
@@ -187,6 +190,9 @@ function App() {
   const { blog } = refs
   const { route, navigate, follow, setSearch, openProjects } = useBlogRoute(blog, active, goTo)
   const gallery = route.view === 'gallery'
+  const live = route.view === 'live2d'
+  const journal = !gallery && !live
+  const [playing, setPlaying] = useState(false)
   useLayoutEffect(() => {
     document.documentElement.lang = lang
     document.querySelector('meta[name="theme-color"]').content = night ? '#151824' : '#fffafd'
@@ -197,8 +203,8 @@ function App() {
       <div className="stage" ref={refs.stage}>
         <div className="backdrop" />
         <div className="deck">
-          <Navigation ref={refs.header} active={active} goTo={navigate} gallery={gallery} follow={follow} />
-          <Turntable ref={refs.disc} night={night} setNight={setNight} compact={active === 2} />
+          <Navigation ref={refs.header} active={active} goTo={navigate} gallery={gallery} live={live} follow={follow} />
+          <Turntable ref={refs.disc} night={night} setNight={setNight} compact={active === 2} playing={playing} setPlaying={setPlaying} />
           <ProjectSearch ref={refs.rail} openProjects={openProjects} />
         </div>
         <section ref={refs.home} className="side home" aria-label="About me">
@@ -210,14 +216,15 @@ function App() {
           <div className="content"><Welcome active={active === 1} follow={follow} /></div>
         </section>
       </div>
-      {active === 2 && <BlogTools gallery={gallery} search={route.search} setSearch={setSearch} setLang={setLang} night={night} setNight={setNight} />}
+      {active === 2 && <BlogTools showSearch={journal} search={route.search} setSearch={setSearch} setLang={setLang} night={night} setNight={setNight} />}
       <div ref={refs.slot} className="blog-slot">
-        <section className={gallery ? 'blog gallery-page' : 'blog'} ref={blog} tabIndex={-1} aria-label={gallery ? 'Gallery' : 'Blog'}>
-          {gallery ? <Gallery scrollArea={blog} /> : <Blog profile={profile} projects={projects} offline={offline}
+        <section className={live ? 'blog live-page' : gallery ? 'blog gallery-page' : 'blog'} ref={blog} tabIndex={-1} aria-label={live ? 'Live2D' : gallery ? 'Gallery' : 'Blog'}>
+          {live ? <Suspense fallback={null}><Room playing={playing} /></Suspense>
+            : gallery ? <Gallery scrollArea={blog} /> : <Blog profile={profile} projects={projects} offline={offline}
             route={route} follow={follow} setSearch={setSearch} active={active} />}
         </section>
       </div>
-      {active === 2 && !gallery && <>
+      {active === 2 && journal && <>
         <Companion />
         <BackToTop blog={blog} />
       </>}

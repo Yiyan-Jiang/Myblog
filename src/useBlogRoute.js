@@ -1,10 +1,11 @@
 ﻿import { useLayoutEffect, useState } from 'react'
 
-import { home, blogHome, inGallery, isReading } from './routes'
+import { home, blogHome, inGallery, inLive, isReading } from './routes'
 
 const pathOf = url => url.pathname.replace(/\/$/, '') + url.search
 
 function readRoute() {
+  if (inLive()) return { view: 'live2d', top: 0 }
   if (inGallery()) return { view: 'gallery', top: history.state?.top || 0 }
   const [view = 'home', slug] = location.pathname.slice(blogHome.length).split('/').filter(Boolean)
   const query = new URLSearchParams(location.search).get('q') || ''
